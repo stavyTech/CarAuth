@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Car-Auto – Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --green-dark:#1B4332;
+  --green-mid:#40916C;
+  --green-light:#74C69D;
+  --gold:#C9A84C;
+  --gold-light:#F0D080;
+  --slate:#1A202C;
+  --slate-mid:#2D3748;
+  --gray:#718096;
+  --gray-light:#EDF2F7;
+  --white:#FFFFFF;
+  --off-white:#F7FAF8;
+  --red:#E53E3E;
+  --red-light:#FFF5F5;
+  --radius:12px;
+  --radius-lg:18px;
+  --shadow:0 2px 16px rgba(27,67,50,.09);
+  --shadow-hover:0 8px 32px rgba(27,67,50,.15);
+  --transition:.28s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:var(--slate);background:var(--off-white);min-height:100vh;}
+
+/* ===== NAVBAR ===== */
+.navbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(27,67,50,.08);height:68px;display:flex;align-items:center;padding:0 5%;justify-content:space-between;box-shadow:0 1px 12px rgba(27,67,50,.06);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:38px;height:38px;background:var(--green-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.nav-logo-icon i{color:var(--gold);font-size:16px;}
+.nav-logo span{font-family:'Playfair Display',serif;font-size:20px;color:var(--green-dark);font-weight:700;}
+.nav-logo sub{font-family:'Inter',sans-serif;font-size:9px;color:var(--gray);font-weight:500;letter-spacing:.1em;text-transform:uppercase;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.back-btn{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--slate-mid);text-decoration:none;padding:8px 16px;border:1.5px solid var(--gray-light);border-radius:8px;transition:var(--transition);}
+.back-btn:hover{border-color:var(--green-dark);color:var(--green-dark);}
+.cart-count-pill{background:var(--green-dark);color:var(--white);font-size:12px;font-weight:700;padding:5px 14px;border-radius:50px;display:flex;align-items:center;gap:6px;}
+
+/* ===== PROGRESS ===== */
+.progress-wrap{background:var(--white);border-bottom:1px solid var(--gray-light);padding:14px 5%;}
+.progress-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;}
+.prog-step{display:flex;align-items:center;gap:9px;flex:1;}
+.prog-circle{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:var(--transition);}
+.prog-circle.done{background:var(--green-mid);color:var(--white);}
+.prog-circle.active{background:var(--green-dark);color:var(--white);box-shadow:0 0 0 4px rgba(27,67,50,.14);}
+.prog-circle.idle{background:var(--gray-light);color:var(--gray);}
+.prog-label{font-size:12px;font-weight:600;color:var(--green-dark);}
+.prog-label.idle{color:var(--gray);}
+.prog-line{flex:1;height:2px;background:var(--gray-light);margin:0 8px;}
+.prog-line.done{background:var(--green-mid);}
+
+/* ===== LAYOUT ===== */
+.page-wrap{max-width:1100px;margin:32px auto;padding:0 5% 80px;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;}
+
+/* ===== SECTION CARD ===== */
+.section-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+.section-card:last-child{margin-bottom:0;}
+.card-hdr{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--gray-light);}
+.card-hdr i{font-size:16px;color:var(--green-mid);}
+.card-hdr h2{font-size:15px;font-weight:700;color:var(--green-dark);}
+.card-hdr .hdr-meta{margin-left:auto;font-size:12px;color:var(--gray);}
+.card-body{padding:20px 22px;}
+
+/* ===== EMPTY CART ===== */
+.empty-cart{text-align:center;padding:56px 24px;}
+.empty-icon{width:90px;height:90px;background:var(--off-white);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.empty-icon i{font-size:36px;color:var(--gray-light);}
+.empty-cart h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--green-dark);margin-bottom:10px;}
+.empty-cart p{font-size:14px;color:var(--gray);line-height:1.6;margin-bottom:24px;}
+
+/* ===== CART ITEM ===== */
+.cart-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--gray-light);position:relative;transition:background .2s;}
+.cart-item:last-child{border-bottom:none;padding-bottom:0;}
+.cart-item:first-child{padding-top:0;}
+.ci-imgs{position:relative;flex-shrink:0;}
+.ci-ext{width:110px;height:76px;border-radius:10px;object-fit:cover;display:block;box-shadow:var(--shadow);}
+.ci-int-badge{position:absolute;bottom:-8px;right:-8px;width:44px;height:44px;border-radius:8px;object-fit:cover;border:2px solid var(--white);box-shadow:0 2px 8px rgba(0,0,0,.14);}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-size:15px;font-weight:700;color:var(--green-dark);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-model{font-size:12px;color:var(--gray);margin-bottom:8px;}
+.ci-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.ci-tag{padding:3px 9px;border-radius:50px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.ci-tag.new{background:rgba(27,67,50,.08);color:var(--green-dark);}
+.ci-tag.used{background:rgba(45,55,72,.08);color:var(--slate-mid);}
+.ci-tag.info{background:rgba(201,168,76,.1);color:#7A5200;}
+.ci-price-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ci-unit-price{font-size:12px;color:var(--gray);}
+.ci-subtotal{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--green-dark);}
+/* Qty controls */
+.ci-qty-row{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--gray-light);border-radius:8px;overflow:hidden;}
+.qty-btn{width:32px;height:32px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--slate);font-size:14px;font-weight:700;transition:var(--transition);}
+.qty-btn:hover{background:var(--off-white);color:var(--green-dark);}
+.qty-btn:disabled{color:var(--gray-light);cursor:not-allowed;}
+.qty-num{min-width:32px;text-align:center;font-size:14px;font-weight:700;color:var(--green-dark);padding:0 4px;}
+.del-btn{margin-left:auto;width:32px;height:32px;border:none;background:var(--red-light);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:13px;transition:var(--transition);}
+.del-btn:hover{background:var(--red);color:var(--white);}
+/* Deleting animation */
+.cart-item.removing{opacity:0;transform:translateX(24px);transition:opacity .3s,transform .3s;}
+
+/* ===== CART SUMMARY BOX ===== */
+.cart-summary-strip{display:flex;gap:16px;padding:14px 22px;background:rgba(27,67,50,.03);border-top:1px solid var(--gray-light);flex-wrap:wrap;}
+.cs-item{display:flex;flex-direction:column;gap:2px;}
+.cs-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gray);}
+.cs-val{font-size:15px;font-weight:700;color:var(--green-dark);}
+
+/* ===== CUSTOMER FORM ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-full{grid-column:1/-1;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.07em;}
+.field label .req{color:var(--red);}
+.input-wrap{position:relative;}
+.input-wrap i.iico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:13px;pointer-events:none;}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--gray-light);border-radius:9px;font-size:14px;color:var(--slate);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;background:var(--white);}
+.field textarea{padding-left:38px;resize:vertical;min-height:76px;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(64,145,108,.12);}
+.field input.err,.field select.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,62,62,.1);}
+.err-msg{font-size:11px;color:var(--red);margin-top:3px;display:none;}
+.field input.err~.err-msg,.field select.err~.err-msg{display:block;}
+.no-icon input,.no-icon select,.no-icon textarea{padding-left:14px;}
+.section-sub-title{font-size:12px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--gray-light);}
+
+/* ===== ORDER SUMMARY SIDEBAR ===== */
+.sidebar-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;position:sticky;top:84px;}
+.sb-hdr{background:var(--green-dark);padding:18px 20px;display:flex;align-items:center;gap:10px;}
+.sb-hdr i{color:var(--gold);font-size:16px;}
+.sb-hdr h3{font-size:15px;font-weight:700;color:var(--white);}
+.sb-body{padding:18px 20px;}
+.sb-item-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gray-light);}
+.sb-item-row:last-of-type{border-bottom:none;}
+.sb-item-img{width:46px;height:34px;border-radius:6px;object-fit:cover;flex-shrink:0;}
+.sb-item-info{flex:1;min-width:0;}
+.sb-item-name{font-size:12px;font-weight:700;color:var(--green-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-item-qty{font-size:11px;color:var(--gray);}
+.sb-item-price{font-size:13px;font-weight:700;color:var(--green-dark);flex-shrink:0;}
+.sb-divider{height:1px;background:var(--gray-light);margin:14px 0;}
+.sb-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;}
+.sb-line span{color:var(--gray);}
+.sb-line strong{color:var(--slate);font-weight:600;}
+.sb-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;border-top:2px solid var(--green-dark);}
+.sb-total span{font-size:14px;font-weight:700;color:var(--green-dark);}
+.sb-total strong{font-family:'Playfair Display',serif;font-size:22px;color:var(--green-dark);}
+/* Proceed button */
+.proceed-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--green-dark) 0%,var(--green-mid) 100%);color:var(--white);border:none;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:var(--transition);margin-top:16px;box-shadow:0 4px 16px rgba(27,67,50,.28);letter-spacing:.02em;}
+.proceed-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(27,67,50,.34);}
+.proceed-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.proceed-btn i{font-size:16px;}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--gray);margin-top:12px;}
+.secure-note i{color:var(--green-mid);}
+/* Discount row */
+.discount-row{display:flex;gap:8px;margin-bottom:14px;}
+.discount-row input{flex:1;padding:9px 13px;border:1.5px solid var(--gray-light);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;}
+.discount-row input:focus{border-color:var(--green-mid);}
+.discount-row button{padding:9px 14px;background:var(--green-dark);color:var(--white);border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:var(--transition);}
+.discount-row button:hover{background:var(--green-mid);}
+/* Security badges */
+.sec-badges{display:flex;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--gray-light);flex-wrap:wrap;justify-content:center;}
+.sec-b{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--gray);font-weight:600;}
+.sec-b i{color:var(--green-mid);}
+
+/* ===== TOAST ===== */
+.toast-stack{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;}
+.toast{background:var(--green-dark);color:var(--white);padding:12px 24px;border-radius:50px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap;opacity:0;transform:translateY(16px);transition:.32s;pointer-events:none;}
+.toast.show{opacity:1;transform:none;}
+.toast.err{background:var(--red);}
+.toast.gold{background:var(--gold);color:var(--green-dark);}
+
+/* ===== CONFIRM DIALOG ===== */
+.confirm-overlay{position:fixed;inset:0;background:rgba(15,25,20,.6);z-index:9100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+.confirm-overlay.open{opacity:1;pointer-events:all;}
+.confirm-box{background:var(--white);border-radius:var(--radius-lg);padding:32px 26px;max-width:360px;width:92%;text-align:center;transform:scale(.92);transition:transform .3s cubic-bezier(.34,1.3,.64,1);}
+.confirm-overlay.open .confirm-box{transform:scale(1);}
+.confirm-icon{width:60px;height:60px;background:var(--red-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.confirm-icon i{font-size:24px;color:var(--red);}
+.confirm-box h3{font-size:17px;font-weight:700;color:var(--green-dark);margin-bottom:8px;}
+.confirm-box p{font-size:13px;color:var(--gray);margin-bottom:22px;line-height:1.5;}
+.confirm-btns{display:flex;gap:10px;}
+.confirm-btns button{flex:1;padding:11px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:.2s;}
+.cb-cancel{background:var(--gray-light);color:var(--slate);}
+.cb-cancel:hover{background:#d1d9e0;}
+.cb-ok{background:var(--red);color:var(--white);}
+.cb-ok:hover{background:#c53030;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:860px){
+  .page-wrap{grid-template-columns:1fr;}
+  .sidebar-card{position:static;}
+}
+@media(max-width:600px){
+  .form-grid{grid-template-columns:1fr;}
+  .cart-item{flex-direction:column;}
+  .ci-imgs{display:flex;gap:10px;}
+  .ci-ext{width:90px;height:64px;}
+  .ci-int-badge{position:static;width:64px;height:64px;border-radius:8px;}
+  .progress-wrap{padding:12px 4%;}
+  .prog-label{display:none;}
+  .navbar{padding:0 4%;}
+  .page-wrap{padding:0 4% 60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-car"></i></div>
+    <div><span>Car</span><sub>Auto</sub></div>
+  </a>
+  <div class="nav-right">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+    <div class="cart-count-pill"><i class="fas fa-shopping-cart"></i> <span id="cartCountPill">0</span> Items</div>
+  </div>
+</nav>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="prog-step">
+      <div class="prog-circle done"><i class="fas fa-check"></i></div>
+      <span class="prog-label">Cart</span>
+    </div>
+    <div class="prog-line done"></div>
+    <div class="prog-step">
+      <div class="prog-circle active">2</div>
+      <span class="prog-label">Checkout</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-circle idle">3</div>
+      <span class="prog-label idle">Payment</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-circle idle">4</div>
+      <span class="prog-label idle">Confirmation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE ===== -->
+<div class="page-wrap">
+
+  <!-- LEFT COLUMN -->
+  <div>
+
+    <!-- ===== CART ITEMS ===== -->
+    <div class="section-card">
+      <div class="card-hdr">
+        <i class="fas fa-shopping-cart"></i>
+        <h2>Your Cart</h2>
+        <span class="hdr-meta" id="cartItemsMeta">0 items</span>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-cart" id="emptyState">
+        <div class="empty-icon"><i class="fas fa-shopping-cart"></i></div>
+        <h3>Your cart is empty</h3>
+        <p>You haven't added any vehicles yet.<br/>Browse our inventory and find your perfect car.</p>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:var(--green-dark);color:var(--white);border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:.2s;">
+          <i class="fas fa-car"></i> Browse Cars
+        </a>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsList" style="padding:0 22px;"></div>
+
+      <!-- Cart Summary Strip -->
+      <div class="cart-summary-strip" id="cartSummaryStrip" style="display:none;">
+        <div class="cs-item"><span class="cs-label">Total Cars</span><span class="cs-val" id="totalCarsCount">0</span></div>
+        <div class="cs-item"><span class="cs-label">Total Qty</span><span class="cs-val" id="totalQtyCount">0</span></div>
+        <div class="cs-item" style="margin-left:auto;text-align:right;"><span class="cs-label">Grand Total</span><span class="cs-val" id="totalGrand" style="color:var(--green-dark);font-size:18px;">₦0</span></div>
+      </div>
+    </div>
+
+    <!-- ===== CUSTOMER INFORMATION ===== -->
+    <div class="section-card" id="customerFormCard">
+      <div class="card-hdr">
+        <i class="fas fa-user-circle"></i>
+        <h2>Customer Information</h2>
+        <span class="hdr-meta">Required</span>
+      </div>
+      <div class="card-body">
+
+        <!-- Personal Info -->
+        <div class="section-sub-title"><i class="fas fa-id-card" style="margin-right:6px;color:var(--green-mid);"></i>Personal Details</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="iico fas fa-user"></i>
+              <input type="text" id="fullName" placeholder="e.g. Emeka Okafor" autocomplete="name"/>
+            </div>
+            <span class="err-msg" id="err-fullName">Full name is required.</span>
+          </div>
+          <div class="field">
+            <label>Email Address <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="iico fas fa-envelope"></i>
+              <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+            </div>
+            <span class="err-msg" id="err-email">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label>Phone Number <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="iico fas fa-phone"></i>
+              <input type="tel" id="phone" placeholder="+234 800 000 0000" autocomplete="tel" oninput="this.value=this.value.replace(/[^0-9+\s\-()]/g,'')"/>
+            </div>
+            <span class="err-msg" id="err-phone">Enter a valid phone number (digits only).</span>
+          </div>
+          <div class="field">
+            <label>Date of Birth</label>
+            <div class="input-wrap">
+              <i class="iico fas fa-calendar"></i>
+              <input type="date" id="dob"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery / Address -->
+        <div class="section-sub-title" style="margin-top:22px;"><i class="fas fa-map-marker-alt" style="margin-right:6px;color:var(--green-mid);"></i>Delivery Address</div>
+        <div class="form-grid">
+          <div class="field form-full">
+            <label>House / Street Address <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="iico fas fa-home"></i>
+              <input type="text" id="address" placeholder="e.g. 14 Allen Avenue, Ikeja" autocomplete="street-address"/>
+            </div>
+            <span class="err-msg" id="err-address">Address is required.</span>
+          </div>
+          <div class="field">
+            <label>City</label>
+            <div class="input-wrap">
+              <i class="iico fas fa-city"></i>
+              <input type="text" id="city" placeholder="e.g. Lagos" autocomplete="address-level2"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>State</label>
+            <div class="input-wrap no-icon">
+              <select id="state" style="padding-left:14px;">
+                <option value="">Select State</option>
+                <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option>
+                <option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option>
+                <option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option>
+                <option>Ekiti</option><option>Enugu</option><option>FCT – Abuja</option><option>Gombe</option>
+                <option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option>
+                <option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+                <option selected>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option>
+                <option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option>
+                <option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Country</label>
+            <div class="input-wrap no-icon">
+              <select id="country" style="padding-left:14px;">
+                <option value="Nigeria" selected>Nigeria</option>
+                <option>Ghana</option><option>Kenya</option><option>South Africa</option>
+                <option>United Kingdom</option><option>United States</option><option>Canada</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>ZIP / Postal Code</label>
+            <div class="input-wrap">
+              <i class="iico fas fa-map-pin"></i>
+              <input type="text" id="zip" placeholder="e.g. 101001"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra Notes -->
+        <div class="section-sub-title" style="margin-top:22px;"><i class="fas fa-sticky-note" style="margin-right:6px;color:var(--green-mid);"></i>Additional Notes <span style="font-size:11px;font-weight:400;color:var(--gray);text-transform:none;letter-spacing:0;">(Optional)</span></div>
+        <div class="field">
+          <div class="input-wrap">
+            <i class="iico fas fa-comment-alt" style="top:16px;transform:none;"></i>
+            <textarea id="notes" placeholder="Delivery instructions, preferred inspection date, special requests..."></textarea>
+          </div>
+        </div>
+
+        <!-- Delivery Method -->
+        <div class="section-sub-title" style="margin-top:22px;"><i class="fas fa-truck" style="margin-right:6px;color:var(--green-mid);"></i>Delivery Method</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <label style="display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--green-dark);border-radius:10px;cursor:pointer;background:rgba(27,67,50,.03);">
+            <input type="radio" name="delivery" value="delivery" checked style="accent-color:var(--green-dark);width:16px;height:16px;"/>
+            <div><strong style="font-size:13px;color:var(--green-dark);">Home Delivery</strong><br/><small style="color:var(--gray);font-size:11px;">₦50,000 · 2–3 business days</small></div>
+          </label>
+          <label style="display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--gray-light);border-radius:10px;cursor:pointer;">
+            <input type="radio" name="delivery" value="pickup" style="accent-color:var(--green-dark);width:16px;height:16px;"/>
+            <div><strong style="font-size:13px;color:var(--green-dark);">Self Pickup</strong><br/><small style="color:var(--gray);font-size:11px;">Free · Victoria Island, Lagos</small></div>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /left column -->
+
+  <!-- ===== RIGHT SIDEBAR ===== -->
+  <div>
+    <div class="sidebar-card">
+      <div class="sb-hdr">
+        <i class="fas fa-receipt"></i>
+        <h3>Order Summary</h3>
+      </div>
+      <div class="sb-body">
+
+        <!-- Items list -->
+        <div id="sbItemsList"></div>
+
+        <!-- Discount Code -->
+        <div class="sb-divider"></div>
+        <div style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Promo Code</div>
+        <div class="discount-row">
+          <input type="text" id="promoInput" placeholder="Enter code e.g. MARLIN10"/>
+          <button onclick="applyPromo()">Apply</button>
+        </div>
+        <div id="promoMsg" style="font-size:11px;font-weight:600;display:none;margin-bottom:4px;"></div>
+
+        <div class="sb-divider"></div>
+
+        <!-- Price breakdown -->
+        <div class="sb-line"><span>Subtotal</span><strong id="sb-subtotal">₦0</strong></div>
+        <div class="sb-line"><span>Documentation Fee</span><strong id="sb-doc">₦0</strong></div>
+        <div class="sb-line"><span>Delivery</span><strong id="sb-delivery">₦50,000</strong></div>
+        <div class="sb-line" id="sb-discount-row" style="display:none;"><span>Discount (10%)</span><strong id="sb-discount" style="color:var(--green-mid);">-₦0</strong></div>
+        <div class="sb-line"><span>VAT (7.5%)</span><strong id="sb-vat">₦0</strong></div>
+
+        <div class="sb-total">
+          <span>Grand Total</span>
+          <strong id="sb-grand">₦0</strong>
+        </div>
+
+        <!-- Proceed Button -->
+        <button class="proceed-btn" id="proceedBtn" onclick="proceedToPayment()">
+          <i class="fas fa-lock"></i> Proceed to Payment
+        </button>
+        <p class="secure-note"><i class="fas fa-shield-alt"></i> Secured by SSL 256-bit encryption</p>
+
+        <div class="sec-badges">
+          <div class="sec-b"><i class="fas fa-lock"></i> PCI-DSS Safe</div>
+          <div class="sec-b"><i class="fas fa-check-circle"></i> Verified Seller</div>
+          <div class="sec-b"><i class="fas fa-undo"></i> 7-Day Return</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Help Box -->
+    <div style="background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:18px 20px;margin-top:16px;">
+      <h5 style="font-size:13px;font-weight:700;color:var(--green-dark);margin-bottom:10px;"><i class="fas fa-headset" style="color:var(--green-mid);margin-right:6px;"></i>Need Help?</h5>
+      <p style="font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:12px;">Our team is available 24/7 to assist you through checkout.</p>
+      <a href="tel:+2348023456789" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;margin-bottom:8px;"><i class="fas fa-phone" style="color:var(--green-mid);"></i>+234 802 345 6789</a>
+      <a href="https://wa.me/2348023456789" target="_blank" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#25D366;text-decoration:none;"><i class="fab fa-whatsapp"></i>Chat on WhatsApp</a>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<!-- ===== TOAST STACK ===== -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ===== CONFIRM DIALOG ===== -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="fas fa-trash-alt"></i></div>
+    <h3 id="confirmTitle">Remove Item?</h3>
+    <p id="confirmMsg">Are you sure you want to remove this car from your cart?</p>
+    <div class="confirm-btns">
+      <button class="cb-cancel" onclick="closeConfirm(false)">Cancel</button>
+      <button class="cb-ok" onclick="closeConfirm(true)">Yes, Remove</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================
+// CART HELPERS
+// =============================================
+function getCart(){try{return JSON.parse(localStorage.getItem('marlinCart'))||[];}catch{return[];}}
+function saveCart(c){localStorage.setItem('marlinCart',JSON.stringify(c));}
+
+const DOC_FEE_PER_CAR = 150000;
+const DELIVERY_FEE    = 50000;
+const VAT_RATE        = 0.075;
+let promoApplied      = false;
+
+function fmt(n){return '₦'+n.toLocaleString('en-NG',{minimumFractionDigits:0});}
+
+// =============================================
+// RENDER CART
+// =============================================
+function renderCart(){
+  const cart = getCart();
+  const list = document.getElementById('cartItemsList');
+  const empty= document.getElementById('emptyState');
+  const strip= document.getElementById('cartSummaryStrip');
+  const meta = document.getElementById('cartItemsMeta');
+  const pill = document.getElementById('cartCountPill');
+
+  const totalQty = cart.reduce((s,i)=>s+i.qty,0);
+  if(pill) pill.textContent = totalQty;
+
+  if(cart.length === 0){
+    empty.style.display = 'block';
+    list.innerHTML = '';
+    strip.style.display = 'none';
+    meta.textContent = '0 items';
+    renderSidebar([]);
+    updateTotals([]);
+    return;
+  }
+
+  empty.style.display = 'none';
+  strip.style.display = 'flex';
+  meta.textContent = cart.length + (cart.length===1?' item':' items');
+
+  list.innerHTML = cart.map(item=>`
+    <div class="cart-item" id="ci-${item.id}">
+      <div class="ci-imgs">
+        <img class="ci-ext" src="${item.img}" alt="${item.name}" loading="lazy"/>
+        <img class="ci-int-badge" src="${item.interior}" alt="Interior" loading="lazy"/>
+      </div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name} ${item.year}</div>
+        <div class="ci-model">${item.model} · ${item.type}</div>
+        <div class="ci-tags">
+          <span class="ci-tag ${item.condition==='new'?'new':'used'}">${item.condition==='new'?'Brand New':'Fairly Used'}</span>
+          <span class="ci-tag info"><i class="fas fa-gas-pump" style="margin-right:3px;"></i>${item.fuel}</span>
+          <span class="ci-tag info"><i class="fas fa-cog" style="margin-right:3px;"></i>${item.transmission}</span>
+          <span class="ci-tag info"><i class="fas fa-palette" style="margin-right:3px;"></i>${item.color}</span>
+        </div>
+        <div class="ci-qty-row">
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${item.id},-1)" ${item.qty<=1?'disabled':''} title="Decrease"><i class="fas fa-minus"></i></button>
+            <span class="qty-num" id="qty-${item.id}">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},1)" title="Increase"><i class="fas fa-plus"></i></button>
+          </div>
+          <button class="del-btn" onclick="removeItem(${item.id})" title="Remove from cart"><i class="fas fa-trash-alt"></i></button>
+        </div>
+        <div class="ci-price-row" style="margin-top:10px;">
+          <span class="ci-unit-price">${item.price} × ${item.qty}</span>
+          <span class="ci-subtotal" id="sub-${item.id}">${fmt(item.priceRaw * item.qty)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Summary strip
+  const grandRaw = cart.reduce((s,i)=>s+i.priceRaw*i.qty,0);
+  document.getElementById('totalCarsCount').textContent = cart.length;
+  document.getElementById('totalQtyCount').textContent  = totalQty;
+  document.getElementById('totalGrand').textContent     = fmt(grandRaw);
+
+  renderSidebar(cart);
+  updateTotals(cart);
+}
+
+// =============================================
+// SIDEBAR RENDER
+// =============================================
+function renderSidebar(cart){
+  const el = document.getElementById('sbItemsList');
+  if(!cart.length){
+    el.innerHTML='<p style="font-size:13px;color:var(--gray);text-align:center;padding:12px 0;">No items in cart</p>';
+    return;
+  }
+  el.innerHTML = cart.map(item=>`
+    <div class="sb-item-row">
+      <img class="sb-item-img" src="${item.img}" alt="${item.name}"/>
+      <div class="sb-item-info">
+        <div class="sb-item-name">${item.name} ${item.year}</div>
+        <div class="sb-item-qty">Qty: ${item.qty} · ${item.condition==='new'?'New':'Used'}</div>
+      </div>
+      <div class="sb-item-price">${fmt(item.priceRaw*item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+// =============================================
+// TOTALS
+// =============================================
+function updateTotals(cart){
+  const subtotal  = cart.reduce((s,i)=>s+i.priceRaw*i.qty, 0);
+  const docFee    = cart.length * DOC_FEE_PER_CAR;
+  const delivery  = getDelivery();
+  const discount  = promoApplied ? Math.round(subtotal*0.10) : 0;
+  const taxable   = subtotal + docFee + delivery - discount;
+  const vat       = Math.round(taxable * VAT_RATE);
+  const grand     = taxable + vat;
+
+  document.getElementById('sb-subtotal').textContent = fmt(subtotal);
+  document.getElementById('sb-doc').textContent      = fmt(docFee);
+  document.getElementById('sb-delivery').textContent = fmt(delivery);
+  document.getElementById('sb-vat').textContent      = fmt(vat);
+  document.getElementById('sb-grand').textContent    = fmt(grand);
+
+  const discRow = document.getElementById('sb-discount-row');
+  if(promoApplied){
+    discRow.style.display='flex';
+    document.getElementById('sb-discount').textContent = '-'+fmt(discount);
+  }else{
+    discRow.style.display='none';
+  }
+
+  // Store for payment page
+  localStorage.setItem('marlinOrderTotal', grand);
+  localStorage.setItem('marlinOrderSubtotal', subtotal);
+}
+
+function getDelivery(){
+  const sel = document.querySelector('input[name="delivery"]:checked');
+  return sel&&sel.value==='pickup'?0:DELIVERY_FEE;
+}
+
+// Update delivery fee when radio changes
+document.querySelectorAll('input[name="delivery"]').forEach(r=>{
+  r.addEventListener('change',()=>updateTotals(getCart()));
+});
+
+// =============================================
+// CHANGE QTY
+// =============================================
+function changeQty(id, delta){
+  const cart = getCart();
+  const item = cart.find(i=>i.id===id);
+  if(!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(cart);
+  // Update qty display
+  const qEl = document.getElementById('qty-'+id);
+  const sEl = document.getElementById('sub-'+id);
+  if(qEl) qEl.textContent = item.qty;
+  if(sEl) sEl.textContent = fmt(item.priceRaw * item.qty);
+  // Disable minus btn if qty=1
+  const ciEl = document.getElementById('ci-'+id);
+  if(ciEl){
+    const minusBtn = ciEl.querySelector('.qty-btn');
+    if(minusBtn) minusBtn.disabled = item.qty<=1;
+  }
+  // Update strip & sidebar
+  const totalQty = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('totalQtyCount').textContent = totalQty;
+  const grandRaw = cart.reduce((s,i)=>s+i.priceRaw*i.qty,0);
+  document.getElementById('totalGrand').textContent = fmt(grandRaw);
+  document.getElementById('cartItemsMeta').textContent = cart.length+(cart.length===1?' item':' items');
+  document.getElementById('cartCountPill').textContent = totalQty;
+  renderSidebar(cart);
+  updateTotals(cart);
+  showToast('✅ Quantity updated','');
+}
+
+// =============================================
+// REMOVE ITEM
+// =============================================
+let confirmResolve = null;
+async function removeItem(id){
+  const cart   = getCart();
+  const item   = cart.find(i=>i.id===id);
+  const carName= item?item.name+' '+item.year:'this car';
+  document.getElementById('confirmTitle').textContent = 'Remove '+carName+'?';
+  document.getElementById('confirmMsg').textContent   = 'This will remove it from your cart. You can add it again from the inventory.';
+  document.getElementById('confirmOverlay').classList.add('open');
+  const confirmed = await new Promise(res=>{confirmResolve=res;});
+  if(!confirmed) return;
+
+  // Animate out
+  const el = document.getElementById('ci-'+id);
+  if(el){el.classList.add('removing');await sleep(300);}
+  const newCart = cart.filter(i=>i.id!==id);
+  saveCart(newCart);
+  showToast('🗑 '+carName+' removed from cart','');
+  renderCart();
+}
+function closeConfirm(result){
+  document.getElementById('confirmOverlay').classList.remove('open');
+  if(confirmResolve){confirmResolve(result);confirmResolve=null;}
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// =============================================
+// PROMO CODE
+// =============================================
+const VALID_PROMOS = {MARLIN10:'10% off your order!', LAGOS10:'10% off Lagos delivery!', NEWCAR10:'10% off brand new cars!'};
+function applyPromo(){
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg  = document.getElementById('promoMsg');
+  if(!code){showToast('Enter a promo code first','err');return;}
+  if(VALID_PROMOS[code]){
+    promoApplied = true;
+    msg.style.display='block';
+    msg.style.color='var(--green-mid)';
+    msg.innerHTML='<i class="fas fa-check-circle" style="margin-right:4px;"></i>'+VALID_PROMOS[code];
+    updateTotals(getCart());
+    showToast('🎉 Promo code applied!','gold');
+  }else{
+    msg.style.display='block';
+    msg.style.color='var(--red)';
+    msg.innerHTML='<i class="fas fa-times-circle" style="margin-right:4px;"></i>Invalid promo code.';
+    showToast('❌ Invalid promo code','err');
+  }
+}
+
+// =============================================
+// FORM VALIDATION
+// =============================================
+function validateForm(){
+  let valid = true;
+
+  // Full Name
+  const name = document.getElementById('fullName');
+  if(!name.value.trim()||name.value.trim().length<2){
+    name.classList.add('err');
+    document.getElementById('err-fullName').style.display='block';
+    valid=false;
+  }else{name.classList.remove('err');document.getElementById('err-fullName').style.display='none';}
+
+  // Email
+  const email = document.getElementById('email');
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRx.test(email.value.trim())){
+    email.classList.add('err');
+    document.getElementById('err-email').style.display='block';
+    valid=false;
+  }else{email.classList.remove('err');document.getElementById('err-email').style.display='none';}
+
+  // Phone
+  const phone = document.getElementById('phone');
+  const phoneRx = /^[0-9+\s\-()]{7,15}$/;
+  if(!phoneRx.test(phone.value.trim())){
+    phone.classList.add('err');
+    document.getElementById('err-phone').style.display='block';
+    valid=false;
+  }else{phone.classList.remove('err');document.getElementById('err-phone').style.display='none';}
+
+  // Address
+  const addr = document.getElementById('address');
+  if(!addr.value.trim()){
+    addr.classList.add('err');
+    document.getElementById('err-address').style.display='block';
+    valid=false;
+  }else{addr.classList.remove('err');document.getElementById('err-address').style.display='none';}
+
+  return valid;
+}
+
+// Live validation on blur
+['fullName','email','phone','address'].forEach(id=>{
+  document.getElementById(id).addEventListener('blur',()=>validateForm());
+});
+
+// =============================================
+// PROCEED TO PAYMENT
+// =============================================
+function proceedToPayment(){
+  const cart = getCart();
+
+  // Empty cart check
+  if(cart.length===0){
+    showToast('🛒 Your cart is empty! Add a car first.','err');
+    document.getElementById('emptyState').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  // Form validation
+  if(!validateForm()){
+    showToast('⚠️ Please fill all required fields correctly.','err');
+    document.getElementById('customerFormCard').scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+
+  // Save customer info
+  const customerInfo = {
+    fullName : document.getElementById('fullName').value.trim(),
+    email    : document.getElementById('email').value.trim(),
+    phone    : document.getElementById('phone').value.trim(),
+    dob      : document.getElementById('dob').value,
+    address  : document.getElementById('address').value.trim(),
+    city     : document.getElementById('city').value.trim(),
+    state    : document.getElementById('state').value,
+    country  : document.getElementById('country').value,
+    zip      : document.getElementById('zip').value.trim(),
+    notes    : document.getElementById('notes').value.trim(),
+    delivery : document.querySelector('input[name="delivery"]:checked').value,
+    savedAt  : new Date().toISOString()
+  };
+  localStorage.setItem('marlinCustomer', JSON.stringify(customerInfo));
+
+  // Build order summary
+  const subtotal = cart.reduce((s,i)=>s+i.priceRaw*i.qty,0);
+  const docFee   = cart.length * DOC_FEE_PER_CAR;
+  const delivery = getDelivery();
+  const discount = promoApplied?Math.round(subtotal*0.10):0;
+  const vat      = Math.round((subtotal+docFee+delivery-discount)*VAT_RATE);
+  const grand    = subtotal+docFee+delivery-discount+vat;
+  const order    = {
+    ref         : 'MAR-2025-'+String(Date.now()).slice(-6),
+    cart, customerInfo,
+    subtotal, docFee, delivery, discount, vat, grand,
+    createdAt   : new Date().toISOString()
+  };
+  localStorage.setItem('marlinOrder', JSON.stringify(order));
+
+  // Animate button
+  const btn = document.getElementById('proceedBtn');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Processing…';
+  btn.disabled=true;
+
+  setTimeout(()=>{
+    window.location.href='payment.html';
+  },900);
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(msg,type){
+  const stack = document.getElementById('toastStack');
+  const t = document.createElement('div');
+  t.className='toast '+(type||'');
+  t.textContent=msg;
+  stack.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},3000);
+}
+
+// =============================================
+// INIT
+// =============================================
+renderCart();
+</script>
+</body>
+</html>

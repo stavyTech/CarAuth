@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Car-Auto – Find Your Perfect Car</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-car"></i></div>
+    <div><span>Car</span><sub>Auto</sub></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#rentals">Rentals</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#blog">Blog</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="checkout.html" class="cart-nav-btn" id="cartNavBtn" title="View Cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a>
+    <a href="admin.html" class="btn btn-outline" style="padding:8px 16px;font-size:13px;"><i class="fas fa-lock"></i> Admin</a>
+    <a href="#" class="btn btn-primary">Sign Up <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#home" onclick="toggleMobileNav()">Home</a></li>
+    <li><a href="#inventory" onclick="toggleMobileNav()">Inventory</a></li>
+    <li><a href="#rentals" onclick="toggleMobileNav()">Rentals</a></li>
+    <li><a href="#how" onclick="toggleMobileNav()">How It Works</a></li>
+    <li><a href="#team" onclick="toggleMobileNav()">Team</a></li>
+    <li><a href="#blog" onclick="toggleMobileNav()">Blog</a></li>
+  </ul>
+  <div class="mobile-nav-actions">
+    <a href="checkout.html" class="btn btn-gold" style="justify-content:center;"><i class="fas fa-shopping-cart"></i> View Cart (<span id="mobileCartCount">0</span>)</a>
+    <a href="admin.html" class="btn btn-outline" style="justify-content:center;"><i class="fas fa-lock"></i> Admin Dashboard</a>
+    <a href="#" class="btn btn-primary" style="justify-content:center;">Sign Up Free</a>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><i class="fas fa-star"></i> Nigeria's #1 Auto Marketplace</div>
+      <h1>Find Your <em>Perfect</em> Car Today</h1>
+      <p>Browse 500+ premium vehicles — buy, sell, or rent with confidence. Transparent pricing, verified dealers, fast delivery across Nigeria.</p>
+      <div class="hero-search">
+        <div class="hero-search-tabs">
+          <button class="search-tab active" onclick="setTab(this)">Buy</button>
+          <button class="search-tab" onclick="setTab(this)">Rent</button>
+          <button class="search-tab" onclick="setTab(this)">Sell</button>
+        </div>
+        <div class="hero-search-fields">
+          <div class="search-field"><label>Make</label><select><option>Any Make</option><option>Toyota</option><option>Mercedes</option><option>BMW</option><option>Ford</option><option>Tesla</option><option>Audi</option></select></div>
+          <div class="search-field"><label>Model</label><select><option>Any Model</option><option>Camry</option><option>C-Class</option><option>3 Series</option><option>Model 3</option><option>Q7</option></select></div>
+          <div class="search-field"><label>Budget</label><select><option>Any Price</option><option>Under ₦5M</option><option>₦5M – ₦15M</option><option>₦15M – ₦30M</option><option>₦30M+</option></select></div>
+          <button class="btn btn-primary" style="padding:10px 24px;"><i class="fas fa-search"></i> Search</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num" data-count="500">0<span>+</span></div><div class="hero-stat-label">Premium Cars</div></div>
+        <div><div class="hero-stat-num" data-count="10">0<span>+ Yrs</span></div><div class="hero-stat-label">Experience</div></div>
+        <div><div class="hero-stat-num" data-count="4700">0<span>+</span></div><div class="hero-stat-label">Happy Customers</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-car-img">
+        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=700&q=80" alt="Featured Car"/>
+        <div class="hero-car-badge"><h4>2024 Toyota Fortuner</h4><p>Starting at ₦28,500,000</p></div>
+      </div>
+      <div class="hero-floating">
+        <i class="fas fa-shield-alt" style="width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:14px;flex-shrink:0;"></i>
+        <div class="hero-floating-text"><strong>Verified & Inspected</strong><span>Every car is certified</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><i class="fas fa-car"></i><div><strong>500+ Premium Cars</strong><br><span>Wide range of options</span></div></div>
+    <div class="trust-item"><i class="fas fa-shield-alt"></i><div><strong>Transparent Pricing</strong><br><span>No hidden charges</span></div></div>
+    <div class="trust-item"><i class="fas fa-bolt"></i><div><strong>Fast Booking</strong><br><span>Drive in 24 hours</span></div></div>
+    <div class="trust-item"><i class="fas fa-headset"></i><div><strong>24/7 Support</strong><br><span>We're here to help</span></div></div>
+  </div>
+</div>
+
+<!-- BROWSE BY TYPE -->
+<section class="browse-section" id="browse">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Explore Categories</div>
+      <h2 class="section-title">Browse by Type</h2>
+      <p class="section-sub">Choose from our wide selection of vehicle categories.</p>
+    </div>
+    <div class="type-grid reveal">
+      <div class="type-card active" onclick="filterByType(this,'all')"><img src="https://images.unsplash.com/photo-1550355291-bbee04a2adb6?w=120&q=60" alt="Sedan"/><span>Sedan</span><small>120+ Cars</small></div>
+      <div class="type-card" onclick="filterByType(this,'suv')"><img src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=120&q=60" alt="SUV"/><span>SUV</span><small>85+ Cars</small></div>
+      <div class="type-card" onclick="filterByType(this,'crossover')"><img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=120&q=60" alt="Crossover"/><span>Crossover</span><small>60+ Cars</small></div>
+      <div class="type-card" onclick="filterByType(this,'electric')"><img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=120&q=60" alt="Electric"/><span>Electric</span><small>30+ Cars</small></div>
+      <div class="type-card" onclick="filterByType(this,'luxury')"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=120&q=60" alt="Luxury"/><span>Luxury</span><small>45+ Cars</small></div>
+      <div class="type-card" onclick="filterByType(this,'truck')"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=120&q=60" alt="Truck"/><span>Trucks</span><small>25+ Cars</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory">
+  <div class="section-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:28px;" class="reveal">
+      <div>
+        <div class="section-label">Our Inventory</div>
+        <h2 class="section-title">Popular Cars</h2>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setConditionFilter(this,'all')">All</button>
+        <button class="filter-btn" onclick="setConditionFilter(this,'new')">Brand New</button>
+        <button class="filter-btn" onclick="setConditionFilter(this,'used')">Fairly Used</button>
+        <button class="filter-btn" onclick="setConditionFilter(this,'rent')">For Rent</button>
+      </div>
+    </div>
+    <div class="cars-grid reveal" id="carsGrid"></div>
+    <div style="text-align:center;margin-top:36px;" class="reveal">
+      <a href="#" class="btn btn-outline" style="padding:14px 32px;">View All Cars <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CARDS -->
+<section style="padding:0 5% 80px;">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="reveal">
+      <div style="background:var(--green-dark);border-radius:var(--radius-lg);padding:36px;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+        <div><div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Buy a Car</div><h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;">Looking for a Car?</h3><p style="font-size:13px;color:rgba(255,255,255,.65);margin-bottom:20px;">Find the perfect car to match your lifestyle.</p><a href="#inventory" class="btn btn-gold">Get Started <i class="fas fa-arrow-right"></i></a></div>
+        <i class="fas fa-car" style="font-size:60px;color:rgba(255,255,255,.08);"></i>
+      </div>
+      <div style="background:var(--gray-light);border-radius:var(--radius-lg);padding:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+        <div><div style="font-size:12px;font-weight:700;color:var(--green-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Sell a Car</div><h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--green-dark);margin-bottom:8px;">Want to Sell Your Car?</h3><p style="font-size:13px;color:var(--gray);margin-bottom:20px;">List your vehicle and reach thousands of buyers.</p><a href="#" class="btn btn-primary">Get Started <i class="fas fa-arrow-right"></i></a></div>
+        <i class="fas fa-handshake" style="font-size:60px;color:rgba(27,67,50,.08);"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label">Simple Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub" style="margin:0 auto;">Get behind the wheel in just five easy steps.</p>
+    </div>
+    <div class="how-steps reveal">
+      <div class="how-step"><div class="step-num"><i class="fas fa-list-check"></i></div><h4>Choose a Service</h4><p>Buy, rent, or sell — pick what works for you</p></div>
+      <div class="how-step"><div class="step-num"><i class="fas fa-car-side"></i></div><h4>Select Your Car</h4><p>Browse our verified inventory</p></div>
+      <div class="how-step"><div class="step-num"><i class="fas fa-map-marker-alt"></i></div><h4>Pick Date & Location</h4><p>Schedule pickup or delivery in Lagos</p></div>
+      <div class="how-step"><div class="step-num"><i class="fas fa-credit-card"></i></div><h4>Confirm & Pay</h4><p>Secure payment via Paystack or Flutterwave</p></div>
+      <div class="how-step"><div class="step-num"><i class="fas fa-key"></i></div><h4>Enjoy Your Ride</h4><p>Drive off with full peace of mind</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="section-inner">
+    <div class="reveal"><div class="section-label">What They Say</div><h2 class="section-title">Our Customers Love Us</h2></div>
+    <div class="testi-grid reveal">
+      <div class="testi-featured">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" alt=""/>
+        <div class="testi-featured-content">
+          <div class="quote-icon">"</div>
+          <p>Marlin Auto completely transformed how I think about buying a car. The process was seamless and I drove out in my dream car within 48 hours.</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=60" alt=""/><div><strong>Sarah Johnson</strong><span>Business Executive, Lagos</span><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+        </div>
+      </div>
+      <div class="testi-list">
+        <div class="testi-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Rented a Toyota Fortuner for our family road trip. Spotless car and incredible team support."</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=60" alt=""/><div><strong style="color:var(--green-dark);">Emeka Okafor</strong><span style="color:var(--gray);display:block;font-size:11px;">Entrepreneur, Abuja</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"Sold my old car and bought a brand new one all through Marlin Auto in less than a week."</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&q=60" alt=""/><div><strong style="color:var(--green-dark);">Amaka Nwosu</strong><span style="color:var(--gray);display:block;font-size:11px;">Medical Professional, Lagos</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Best car marketplace in Nigeria. Great selection, honest pricing, a team that genuinely cares."</p><div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=60" alt=""/><div><strong style="color:var(--green-dark);">Tunde Adeyemi</strong><span style="color:var(--gray);display:block;font-size:11px;">Investor, Port Harcourt</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;"><div class="section-label">The People Behind Marlin</div><h2 class="section-title">Our Expert Team</h2><p class="section-sub" style="margin:0 auto;">Dedicated professionals committed to your automotive journey.</p></div>
+    <div class="team-grid reveal">
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=70" alt="James Anderson"/><div class="team-img-overlay"><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div><h4>James Anderson</h4><span>CEO & Founder</span></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=70" alt="Sophia Martinez"/><div class="team-img-overlay"><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div><h4>Sophia Martinez</h4><span>Sales Director</span></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=70" alt="Daniel Thompson"/><div class="team-img-overlay"><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div><h4>Daniel Thompson</h4><span>Fleet Manager</span></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=70" alt="Olivia Harris"/><div class="team-img-overlay"><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div><h4>Olivia Harris</h4><span>Customer Experience</span></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=70" alt="Michael Brown"/><div class="team-img-overlay"><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div><h4>Michael Brown</h4><span>Finance & Loans</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-section">
+  <div class="brands-inner">
+    <p class="brands-label">Trusted by Leading Brands</p>
+    <div class="brands-row">
+      <span class="brand-logo">Mercedes</span><span class="brand-logo">BMW</span><span class="brand-logo">Audi</span><span class="brand-logo">TESLA</span><span class="brand-logo">Toyota</span><span class="brand-logo">Ford</span>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;" class="reveal">
+      <div><div class="section-label">Resources</div><h2 class="section-title">Latest Stories & Tips</h2></div>
+      <a href="#" class="btn btn-outline">View All Posts</a>
+    </div>
+    <div class="blog-grid reveal" style="margin-top:36px;">
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=70" alt=""/></div><div class="blog-body"><span class="blog-cat">Buying Guide</span><h4>Top 10 Things to Check Before Buying a Fairly Used Car</h4><p>Don't get burned by hidden defects. Our comprehensive guide walks you through essential checks.</p><div class="blog-meta"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=40&q=50" alt=""/><span>James Anderson</span>·<span>Jun 12, 2027</span></div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&q=70" alt=""/></div><div class="blog-body"><span class="blog-cat">Rental Tips</span><h4>Top 5 Cars You Must Try for Your Next Lagos Road Trip</h4><p>Planning a trip from Lagos to Abuja? The most comfortable and fuel-efficient rental cars.</p><div class="blog-meta"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=40&q=50" alt=""/><span>Sophia Martinez</span>·<span>May 28, 2025</span></div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400&q=70" alt=""/></div><div class="blog-body"><span class="blog-cat">Maintenance</span><h4>How to Maintain Your Car in Nigeria's Harsh Climate</h4><p>Heat, dust, and heavy rains take a toll. How to protect your vehicle and extend its lifespan.</p><div class="blog-meta"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&q=50" alt=""/><span>Daniel Thompson</span>·<span>May 15, 2025</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP CTA -->
+<section class="app-section">
+  <div class="app-inner">
+    <div>
+      <div class="app-label">Mobile App</div>
+      <h2>Book & Manage Your Cars <em style="color:var(--gold-light);">On the Go</em></h2>
+      <p>Everything you need — browse inventory, track orders, manage rentals, and get 24/7 support right from your phone.</p>
+      <div class="app-btns">
+        <div class="app-btn"><i class="fab fa-apple"></i><div class="app-btn-text"><small>Download on the</small><strong>App Store</strong></div></div>
+        <div class="app-btn"><i class="fab fa-google-play"></i><div class="app-btn-text"><small>Get it on</small><strong>Google Play</strong></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;"><i class="fas fa-mobile-alt" style="font-size:100px;color:var(--gold);opacity:.7;"></i><p style="color:rgba(255,255,255,.4);font-size:13px;margin-top:16px;">App launching Q3 2027</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:16px;display:flex;">
+          <div class="nav-logo-icon"><i class="fas fa-car"></i></div>
+          <div style="margin-left:10px;"><span style="color:white;">Car</span><sub style="color:rgba(255,255,255,.4);">Auto</sub></div>
+        </a>
+        <p>Nigeria's most trusted auto marketplace. Buy, sell, and rent premium vehicles with confidence and transparency.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Our Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+      <div class="footer-col"><h5>Support</h5><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Track Order</a></li><li><a href="#">Insurance</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a href="#">Buy a Car</a></li><li><a href="#">Sell Your Car</a></li><li><a href="#">Car Rental</a></li><li><a href="#">Fleet Services</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+234 8144 546 502</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>hello@carauto.ng</span></div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>14  Calabar, Nigeria</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Car Auto. All rights reserved. Built with ♥ in Calabar, Nigeria.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/2348023456789" class="wa-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- ===== CAR DETAIL MODAL ===== -->
+<div class="modal-overlay" id="carModal" onclick="closeModalBackdrop(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <img id="modalImg" src="" alt=""/>
+      <div class="modal-header-grad"></div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="modal-header-price">
+        <h3 id="modalHeaderPrice"></h3>
+        <span id="modalHeaderCondition"></span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title-row">
+        <div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-subtitle" id="modalSubtitle"></div>
+        </div>
+        <span class="modal-status" id="modalStatus"></span>
+      </div>
+      <div class="modal-specs-grid" id="modalSpecs"></div>
+      <div class="modal-section-title"><i class="fas fa-couch"></i> Interior View</div>
+      <div class="modal-interior"><img id="modalInterior" src="" alt="Car Interior"/></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()"><i class="fas fa-arrow-left"></i> Back to List</button>
+        <button class="btn btn-primary" id="modalCartBtn" onclick="addToCartFromModal()"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+        <a href="checkout.html" class="btn btn-gold"><i class="fas fa-bolt"></i> Buy Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST STACK ===== -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ===== CONFIRM DIALOG ===== -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmMsg">This action cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="confirm-cancel" onclick="closeConfirm(false)">Cancel</button>
+      <button class="confirm-ok" id="confirmOkBtn" onclick="closeConfirm(true)">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================================================
+// CAR DATA
+// ===================================================
+const cars=[
+  {id:1,name:'Toyota Camry',year:2024,model:'Camry XSE V6',type:'Sedan',condition:'new',priceRaw:18500000,price:'₦18,500,000',rent:null,mileage:'0 km',fuel:'Petrol',transmission:'Automatic',seats:5,color:'Pearl White',img:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80',interior:'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=600&q=80',badge:'new',hot:false,engine:'3.5L V6',horsepower:'301hp'},
+  {id:2,name:'Mercedes-Benz C300',year:2023,model:'C 300 4MATIC',type:'Sedan',condition:'used',priceRaw:32000000,price:'₦32,000,000',rent:null,mileage:'18,400 km',fuel:'Petrol',transmission:'Automatic',seats:5,color:'Obsidian Black',img:'https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=600&q=80',interior:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',badge:'used',hot:true,engine:'2.0L Turbo',horsepower:'255hp'},
+  {id:3,name:'Tesla Model 3',year:2024,model:'Model 3 Long Range',type:'Electric',condition:'new',priceRaw:55000000,price:'₦55,000,000',rent:null,mileage:'0 km',fuel:'Electric',transmission:'Single Speed',seats:5,color:'Deep Blue',img:'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=80',interior:'https://images.unsplash.com/photo-1536700503339-1e4b06520771?w=600&q=80',badge:'new',hot:true,engine:'Dual Motor AWD',horsepower:'358hp'},
+  {id:4,name:'Toyota Fortuner',year:2024,model:'Fortuner GR Sport',type:'SUV',condition:'new',priceRaw:28500000,price:'₦28,500,000',rent:'₦95,000/day',mileage:'0 km',fuel:'Diesel',transmission:'Automatic',seats:7,color:'Phantom Brown',img:'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80',interior:'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600&q=80',badge:'new',hot:false,engine:'2.8L Diesel',horsepower:'204hp'},
+  {id:5,name:'BMW X5',year:2022,model:'X5 xDrive40i',type:'SUV',condition:'used',priceRaw:48000000,price:'₦48,000,000',rent:null,mileage:'22,000 km',fuel:'Petrol',transmission:'Automatic',seats:5,color:'Space Grey',img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80',interior:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80',badge:'used',hot:false,engine:'3.0L Turbo',horsepower:'335hp'},
+  {id:6,name:'Honda Accord',year:2023,model:'Accord Touring',type:'Sedan',condition:'used',priceRaw:14200000,price:'₦14,200,000',rent:'₦45,000/day',mileage:'9,800 km',fuel:'Petrol',transmission:'CVT',seats:5,color:'Sonic Gray',img:'https://images.unsplash.com/photo-1568844293986-ca9c5c1bc2e8?w=600&q=80',interior:'https://images.unsplash.com/photo-1558618047-f4e90d9e7e04?w=600&q=80',badge:'used',hot:false,engine:'1.5L VTEC',horsepower:'192hp'},
+  {id:7,name:'Range Rover Sport',year:2024,model:'Sport P400 HSE',type:'Luxury',condition:'new',priceRaw:95000000,price:'₦95,000,000',rent:'₦180,000/day',mileage:'0 km',fuel:'Petrol',transmission:'Automatic',seats:5,color:'Carpathian Grey',img:'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=600&q=80',interior:'https://images.unsplash.com/photo-1549925317-32cbc45a5c3b?w=600&q=80',badge:'new',hot:true,engine:'3.0L Supercharged',horsepower:'395hp'},
+  {id:8,name:'Audi Q7',year:2023,model:'Q7 55 TFSI',type:'Luxury',condition:'used',priceRaw:62000000,price:'₦62,000,000',rent:null,mileage:'12,000 km',fuel:'Petrol',transmission:'Automatic',seats:7,color:'Navarra Blue',img:'https://images.unsplash.com/photo-1542362567-b07e54358753?w=600&q=80',interior:'https://images.unsplash.com/photo-1564520461062-3eded5b6e04d?w=600&q=80',badge:'used',hot:false,engine:'3.0L TFSI V6',horsepower:'335hp'},
+];
+
+// ===================================================
+// CART SYSTEM (localStorage)
+// ===================================================
+function getCart(){try{return JSON.parse(localStorage.getItem('marlinCart'))||[];}catch{return[];}}
+function saveCart(cart){localStorage.setItem('marlinCart',JSON.stringify(cart));}
+
+function addToCart(carId){
+  const car=cars.find(c=>c.id===carId);
+  if(!car)return;
+  const cart=getCart();
+  const existing=cart.find(i=>i.id===carId);
+  if(existing){
+    existing.qty+=1;
+    showToast('🛒 Quantity updated in cart!','gold');
+  }else{
+    cart.push({id:car.id,name:car.name,year:car.year,model:car.model,type:car.type,condition:car.condition,price:car.price,priceRaw:car.priceRaw,img:car.img,interior:car.interior,color:car.color,fuel:car.fuel,transmission:car.transmission,seats:car.seats,qty:1});
+    showToast('✅ '+car.name+' added to cart!','');
+  }
+  saveCart(cart);
+  updateCartBadge();
+  markCardsInCart();
+}
+
+function updateCartBadge(){
+  const cart=getCart();
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  const badge=document.getElementById('cartBadge');
+  const mobileCount=document.getElementById('mobileCartCount');
+  if(badge){
+    badge.textContent=total;
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+  }
+  if(mobileCount)mobileCount.textContent=total;
+}
+
+function markCardsInCart(){
+  const cart=getCart();
+  const inCartIds=cart.map(i=>i.id);
+  document.querySelectorAll('.car-card').forEach(card=>{
+    const id=parseInt(card.dataset.id);
+    card.classList.toggle('in-cart',inCartIds.includes(id));
+  });
+}
+
+// ===================================================
+// CURRENT FILTER STATE
+// ===================================================
+let currentFilter='all';
+let currentCondition='all';
+let currentOpenModalCarId=null;
+let savedScrollY=0;
+
+// ===================================================
+// RENDER CARS
+// ===================================================
+function renderCars(){
+  const grid=document.getElementById('carsGrid');
+  let filtered=cars;
+  if(currentCondition==='new') filtered=filtered.filter(c=>c.condition==='new');
+  else if(currentCondition==='used') filtered=filtered.filter(c=>c.condition==='used');
+  else if(currentCondition==='rent') filtered=filtered.filter(c=>c.rent);
+  grid.innerHTML=filtered.map(c=>`
+    <div class="car-card reveal" data-id="${c.id}">
+      <span class="in-cart-chip"><i class="fas fa-check" style="margin-right:4px;"></i>In Cart</span>
+      <div class="car-img-wrap">
+        <img src="${c.img}" alt="${c.name}" loading="lazy"/>
+        <div class="car-overlay">
+          <div>
+            <img class="overlay-interior" src="${c.interior}" alt="Interior of ${c.name}" loading="lazy"/>
+            <div class="overlay-specs">
+              <div class="spec-item"><i class="fas fa-calendar-alt"></i><strong>${c.year}</strong><small>Year</small></div>
+              <div class="spec-item"><i class="fas fa-gas-pump"></i><strong>${c.fuel}</strong><small>Fuel</small></div>
+              <div class="spec-item"><i class="fas fa-tachometer-alt"></i><strong>${c.mileage}</strong><small>Mileage</small></div>
+              <div class="spec-item"><i class="fas fa-cogs"></i><strong>${c.transmission.split(' ')[0]}</strong><small>Gearbox</small></div>
+            </div>
+          </div>
+          <div class="overlay-bottom">
+            <div class="overlay-price"><strong>${c.price}</strong><small>${c.condition==='new'?'Brand New':'Fairly Used'}</small></div>
+            <div class="overlay-actions">
+              <button class="overlay-btn-cart" onclick="addToCart(${c.id})"><i class="fas fa-cart-plus"></i></button>
+              <button class="overlay-btn" onclick="openModal(${c.id})">View Details</button>
+            </div>
+          </div>
+        </div>
+        <span class="car-badge ${c.hot?'badge-hot':c.condition==='new'?'badge-new':'badge-used'}">${c.hot?'🔥 Hot':c.condition==='new'?'Brand New':'Fairly Used'}</span>
+      </div>
+      <div class="car-body">
+        <div class="car-name">${c.name} <small style="font-size:12px;color:var(--gray);font-weight:400;">${c.year}</small></div>
+        <div class="car-meta">${c.model} · ${c.type}</div>
+        <div class="car-features">
+          <span class="car-feat"><i class="fas fa-gas-pump"></i>${c.fuel}</span>
+          <span class="car-feat"><i class="fas fa-cog"></i>${c.transmission}</span>
+          <span class="car-feat"><i class="fas fa-users"></i>${c.seats} Seats</span>
+        </div>
+        <div class="car-footer">
+          <div class="car-price"><strong>${c.price}</strong><small>${c.rent?'Also: '+c.rent:c.condition==='new'?'Brand New':'Fairly Used'}</small></div>
+          <div class="car-action-btns">
+            <button class="icon-btn" title="Wishlist" onclick="toggleWishlist(this,${c.id})"><i class="far fa-heart"></i></button>
+            <button class="icon-btn" onclick="addToCart(${c.id})" title="Add to Cart"><i class="fas fa-cart-plus"></i></button>
+            <button class="btn btn-primary" style="padding:6px 14px;font-size:12px;" onclick="openModal(${c.id})">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  revealObserver();
+  markCardsInCart();
+}
+
+function setConditionFilter(btn,filter){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCondition=filter;
+  renderCars();
+}
+function filterByType(el){
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+function setTab(btn){
+  document.querySelectorAll('.search-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleWishlist(btn,id){
+  btn.classList.toggle('wishlisted');
+  const isWished=btn.classList.contains('wishlisted');
+  btn.innerHTML=`<i class="${isWished?'fas':'far'} fa-heart"></i>`;
+  showToast(isWished?'❤️ Added to wishlist':'💔 Removed from wishlist','');
+}
+
+// ===================================================
+// MODAL
+// ===================================================
+function openModal(id){
+  const c=cars.find(x=>x.id===id);
+  if(!c)return;
+  currentOpenModalCarId=id;
+  savedScrollY=window.scrollY;
+
+  document.getElementById('modalImg').src=c.img;
+  document.getElementById('modalTitle').textContent=c.name;
+  document.getElementById('modalSubtitle').textContent=c.model+' · '+c.year+' · '+c.color;
+  document.getElementById('modalHeaderPrice').textContent=c.price;
+  document.getElementById('modalHeaderCondition').textContent=c.condition==='new'?'Brand New':'Fairly Used';
+  const st=document.getElementById('modalStatus');
+  st.textContent=c.condition==='new'?'Brand New':'Fairly Used';
+  st.style.background=c.condition==='new'?'var(--green-dark)':'var(--slate-mid)';
+  st.style.color='white';
+  document.getElementById('modalSpecs').innerHTML=`
+    <div class="modal-spec"><i class="fas fa-calendar-alt"></i><strong>${c.year}</strong><small>Model Year</small></div>
+    <div class="modal-spec"><i class="fas fa-tachometer-alt"></i><strong>${c.mileage}</strong><small>Mileage</small></div>
+    <div class="modal-spec"><i class="fas fa-gas-pump"></i><strong>${c.fuel}</strong><small>Fuel Type</small></div>
+    <div class="modal-spec"><i class="fas fa-cogs"></i><strong>${c.transmission}</strong><small>Transmission</small></div>
+    <div class="modal-spec"><i class="fas fa-bolt"></i><strong>${c.engine}</strong><small>Engine</small></div>
+    <div class="modal-spec"><i class="fas fa-tachometer-alt"></i><strong>${c.horsepower}</strong><small>Horsepower</small></div>
+    <div class="modal-spec"><i class="fas fa-users"></i><strong>${c.seats} Seats</strong><small>Capacity</small></div>
+    <div class="modal-spec"><i class="fas fa-palette"></i><strong>${c.color}</strong><small>Color</small></div>
+  `;
+  document.getElementById('modalInterior').src=c.interior;
+
+  // Update cart btn state
+  const cartBtn=document.getElementById('modalCartBtn');
+  const inCart=getCart().find(i=>i.id===id);
+  cartBtn.innerHTML=inCart?'<i class="fas fa-check"></i> In Cart':'<i class="fas fa-shopping-cart"></i> Add to Cart';
+  cartBtn.className='btn '+(inCart?'modal-cart-added btn-primary':'btn-primary');
+
+  document.getElementById('carModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  // Scroll modal to top
+  document.getElementById('modalContent').scrollTop=0;
+}
+
+function addToCartFromModal(){
+  if(!currentOpenModalCarId)return;
+  addToCart(currentOpenModalCarId);
+  const cartBtn=document.getElementById('modalCartBtn');
+  cartBtn.innerHTML='<i class="fas fa-check"></i> In Cart';
+  cartBtn.className='btn modal-cart-added btn-primary';
+}
+
+function closeModal(){
+  document.getElementById('carModal').classList.remove('open');
+  document.body.style.overflow='';
+  // Restore scroll position smoothly
+  setTimeout(()=>window.scrollTo({top:savedScrollY,behavior:'instant'}),10);
+}
+function closeModalBackdrop(e){
+  if(e.target.id==='carModal') closeModal();
+}
+
+// ESC key closes modal
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal();});
+
+// ===================================================
+// MOBILE NAV
+// ===================================================
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');}
+
+// ===================================================
+// SCROLL REVEAL
+// ===================================================
+function revealObserver(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+// ===================================================
+// COUNTER ANIMATION
+// ===================================================
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=+el.dataset.count;
+    const suffix=el.querySelector('span').outerHTML;
+    const step=Math.ceil(target/60);
+    let cur=0;
+    const t=setInterval(()=>{cur=Math.min(cur+step,target);el.innerHTML=cur.toLocaleString()+suffix;if(cur>=target)clearInterval(t);},20);
+  });
+}
+const heroObs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){animateCounters();heroObs.disconnect();}},{threshold:0.5});
+const heroStats=document.querySelector('.hero-stats');
+if(heroStats)heroObs.observe(heroStats);
+
+// ===================================================
+// TOAST
+// ===================================================
+function showToast(msg,type=''){
+  const stack=document.getElementById('toastStack');
+  const t=document.createElement('div');
+  t.className='toast '+(type||'');
+  t.textContent=msg;
+  stack.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},2800);
+}
+
+// ===================================================
+// CONFIRM DIALOG
+// ===================================================
+let confirmResolve=null;
+function showConfirm(title,msg){
+  return new Promise(resolve=>{
+    confirmResolve=resolve;
+    document.getElementById('confirmTitle').textContent=title;
+    document.getElementById('confirmMsg').textContent=msg;
+    document.getElementById('confirmOverlay').classList.add('open');
+  });
+}
+function closeConfirm(result){
+  document.getElementById('confirmOverlay').classList.remove('open');
+  if(confirmResolve){confirmResolve(result);confirmResolve=null;}
+}
+
+// ===================================================
+// INIT
+// ===================================================
+renderCars();
+revealObserver();
+updateCartBadge();
+</script>
+</body>
+</html>
